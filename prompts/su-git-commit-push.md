@@ -9,29 +9,31 @@
 
 请帮我安装个人 Git 提交与推送技能 `su-git-commit-push`。全程保留我原有的其他技能、配置与聊天记录，不要强制重启客户端：
 
-## 一、确定安装路径与旧版本检测
+## 一、确定安装路径与冲突检查
 
-1. 默认安装到用户主目录下的 `~/.agents/skills/su-git-commit-push`（Windows 为 `%USERPROFILE%\.agents\skills\su-git-commit-push`；Codex 与 Antigravity 均可原生识别该目录）。
-2. 检查目标目录是否已存在旧版 `su-git-commit-push`：
-   - 若目标目录内存在旧的 `.git` 目录或旧版本文件，先与远端最新版比对内容差异；若存在本地未同步修改或实质差异，先向我列出差异并征得同意后再覆盖，不要静默覆盖。
-   - 若当前环境同时存在 `~/.gemini/config/skills/su-git-commit-push` 重复副本，安装完成后提醒我可以删除该重复目录，避免双份并存导致版本漂移。
+1. 默认安装到用户主目录下的 `~/.agents/skills/su-git-commit-push`（Windows 为 `%USERPROFILE%\.agents\skills\su-git-commit-push`；适用于 Codex 与 Antigravity App/CLI；若使用 Antigravity 独立 IDE，请按其对应全局技能目录安装）。
+2. 检查目标目录是否已存在同名技能：
+   - 若目标目录已存在，先将本地文件与远端最新版比对；存在实质内容差异、本地未提交修改或既有 `.git` 工作树时，先展示差异并征得我同意后再覆盖或迁移，禁止静默覆盖或擅自删除既有文件。
+   - 若同时检测到 `~/.gemini/config/skills/su-git-commit-push` 存在同名目录，先比对两者内容并告知 **Antigravity App/CLI 会优先加载 `~/.gemini/config/skills/`**：
+     - 若确认两处内容一致，向我说明可按需去重以避免后续版本漂移；
+     - 若存在独立修改，保留原件并说明差异及迁移选项，不要直接建议删除。
 
 ## 二、下载并安装技能文件
 
-1. 创建目标目录 `~/.agents/skills/su-git-commit-push` 及子目录 `agents/`。
-2. 优先直接从 GitHub Raw 下载以下 2 个文件，按对应相对路径写入（UTF-8 无 BOM、LF 换行；若直连超时，可临时走本机代理，或浅克隆 `https://github.com/suyi-92/SuPrompt.git` 到临时目录后复制 `skills/su-git-commit-push/` 内的全部文件并清理临时目录）：
+1. 创建目标目录（默认 `~/.agents/skills/su-git-commit-push`）及子目录 `agents/`。
+2. 优先从 GitHub Raw 下载以下 2 个文件并按相同相对路径写入（UTF-8 无 BOM、LF 换行；若直连超时可临时走本机代理，或浅克隆同仓库到临时目录后复制 `skills/su-git-commit-push/` 内的全部文件并清理临时目录）：
    - `SKILL.md`：
      `https://raw.githubusercontent.com/suyi-92/SuPrompt/main/skills/su-git-commit-push/SKILL.md`
    - `agents/openai.yaml`：
      `https://raw.githubusercontent.com/suyi-92/SuPrompt/main/skills/su-git-commit-push/agents/openai.yaml`
-3. 确认目标目录中仅包含上述技能文件，不残留 `.git` 或临时文件。
+3. 本次安装过程不得向目标目录引入新的 `.git` 目录或临时文件。
 
 ## 三、验证与收尾指引
 
 1. 核对以下文件均存在、非空且中文编码正常：
-   - `~/.agents/skills/su-git-commit-push/SKILL.md`（检查 frontmatter 为 `name: su-git-commit-push` 且包含 `【苏忆】` 提交格式）
-   - `~/.agents/skills/su-git-commit-push/agents/openai.yaml`
-2. 向我汇总安装路径、落地文件清单与校验结果，并提醒：
+   - `<目标目录>/SKILL.md`（检查 frontmatter 为 `name: su-git-commit-push` 且包含 `【苏忆】` 提交格式）
+   - `<目标目录>/agents/openai.yaml`
+2. 向我汇总安装路径、文件清单、是否存在高优先级同名目录以及校验结果，并提醒：
    - **Codex**：在对话中输入 `$su-git-commit-push` 显式启用（若技能列表未刷新，重启 Codex 即可）。
-   - **Antigravity**：自动发现 `~/.agents/skills/` 中的技能（如未立即识别，开启新会话或重启客户端）。
-   - **常用触发方式**：说「本次提交总结」或「拟提交信息」仅只读起草提交文案；明确要求「提交」或「提交并推送」时才执行 Git 写操作。
+   - **Antigravity**：App/CLI 自动发现 `~/.agents/skills/`（独立 IDE 以对应全局目录为准；如未立即刷新，开启新会话或重启客户端）。
+   - **触发与授权说明**：说「本次提交总结」或「拟提交信息」仅只读起草提交文案；明确说「提交」默认在提交并校验后顺带普通推送（仅本地提交请明说「仅本地 / 不推送」）；单独说「推送」仅处理已有本地提交。

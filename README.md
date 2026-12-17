@@ -7,7 +7,7 @@
 
 | 工具 / 技能 | 完整安装提示词 | 适用客户端 / 平台 | 更新日期 |
 | --- | --- | --- | --- |
-| Antigravity 增强环境（`agy-fast` + `Agy Powertools` + 免 TUN 代理 + 侧栏精简 CSS） | [prompts/antigravity-setup.md](prompts/antigravity-setup.md) | Antigravity（Windows / macOS / Linux） | 2026-12-17 |
+| Antigravity 增强环境（`agy-fast` + `Agy Powertools` + 可选代理 + 侧栏精简 CSS） | [prompts/antigravity-setup.md](prompts/antigravity-setup.md) | Antigravity（Windows / macOS / Linux） | 2026-12-17 |
 | `su-git-commit-push`（Git 规范中文提交与安全推送 Skill） | [prompts/su-git-commit-push.md](prompts/su-git-commit-push.md)（本体：[skills/su-git-commit-push/](skills/su-git-commit-push/)） | Codex / Antigravity | 2026-12-17 |
 | `single-window-dev`（单窗口开发协作 Skill） | [prompts/single-window-dev.md](prompts/single-window-dev.md)（本体：[skills/single-window-dev/](skills/single-window-dev/)） | Codex | 2026-12-17 |
 
@@ -17,24 +17,24 @@
 
 ### Antigravity 增强环境一键配置
 
-> **包含内容**：安装 `agy-fast` + `Agy Powertools`（不装 `Obsidian Prism`），写入精简中文界面与统计偏好、左侧栏紧凑自定义 CSS，并生成 Windows 免 TUN 代理直启快捷方式。  
-> **使用注意**：全程不强制重启客户端，保留原有账号与聊天记录；完成后改用桌面 `Antigravity (Powertools).lnk` 重启即可（侧栏样式支持热重载调整）。
+> **包含内容**：安装 `agy-fast` + `Agy Powertools`，写入精简中文界面与统计偏好、左侧栏紧凑自定义 CSS，并按需配置代理及 Windows 直启快捷方式。  
+> **使用注意**：全程不强制重启客户端，保留原有账号与聊天记录；若按需生成了桌面快捷方式 `Antigravity (Powertools).lnk` 则改用该入口启动，否则沿用原有入口。
 
 复制下方一句话发给 **Antigravity**（新建对话）：
 
 ```text
-请读取 https://raw.githubusercontent.com/suyi-92/SuPrompt/main/prompts/antigravity-setup.md（若直连超时可临时走本机代理或先克隆 https://github.com/suyi-92/SuPrompt.git），并严格按其中全部步骤为我完成环境配置。
+请读取 https://raw.githubusercontent.com/suyi-92/SuPrompt/main/prompts/antigravity-setup.md（直连超时可用本机代理或克隆同仓库读取），并严格按其中步骤为我完成环境配置。
 ```
 
 ### 安装 `su-git-commit-push` 技能（Git 提交与推送）
 
-> **作用说明**：基于实时 Git 状态起草 `【苏忆】` 固定格式中文提交信息，或按授权范围执行安全暂存、提交后校验与远端推送；仅说「本次提交总结 / 拟提交信息」时严格只读，绝不误提交。  
-> **安装与用法**：安装到 `~/.agents/skills/su-git-commit-push`（Codex 与 Antigravity 共用，兼容 Windows PowerShell 5.1 中文编码）；Codex 中输入 `$su-git-commit-push` 触发，Antigravity 自动识别。
+> **作用说明**：基于实时 Git 状态起草 `【苏忆】` 固定格式中文提交信息，或按授权执行安全暂存、提交后校验与推送；说「本次提交总结 / 拟提交信息」严格只读，明确说「提交」默认含普通推送（仅本地需明说），单独说「推送」仅推送已有提交。  
+> **安装与用法**：默认安装到 `~/.agents/skills/su-git-commit-push`（适用 Codex 与 Antigravity App/CLI；独立 IDE 按对应全局技能目录处理）；Codex 中输入 `$su-git-commit-push` 触发，Antigravity 自动识别。
 
 复制下方一句话发给 **Codex** 或 **Antigravity**：
 
 ```text
-请读取 https://raw.githubusercontent.com/suyi-92/SuPrompt/main/prompts/su-git-commit-push.md（若直连超时可临时走本机代理或先克隆 https://github.com/suyi-92/SuPrompt.git），并严格按其中步骤为我完成安装。
+请读取 https://raw.githubusercontent.com/suyi-92/SuPrompt/main/prompts/su-git-commit-push.md（直连超时可用本机代理或克隆同仓库读取），并严格按其中步骤为我完成安装。
 ```
 
 ### 安装 `single-window-dev` 技能（单窗口开发协作）
@@ -45,7 +45,7 @@
 复制下方一句话发给 **Codex**：
 
 ```text
-请读取 https://raw.githubusercontent.com/suyi-92/SuPrompt/main/prompts/single-window-dev.md（若直连超时可临时走本机代理或先克隆 https://github.com/suyi-92/SuPrompt.git），并严格按其中步骤为我完成安装。
+请读取 https://raw.githubusercontent.com/suyi-92/SuPrompt/main/prompts/single-window-dev.md（直连超时可用本机代理或克隆同仓库读取），并严格按其中步骤为我完成安装。
 ```
 
 ---
@@ -73,7 +73,4 @@ SuPrompt/
         └── agents/openai.yaml
 ```
 
-新增内容时：
-1. **新增工具配置提示词**：复制 [prompts/_template.md](prompts/_template.md) 为 `prompts/<tool>-setup.md` 并补全完整步骤；
-2. **新增可安装 Skill**：将 Skill 文件本体放入 `skills/<skill-name>/`，并在 `prompts/<skill-name>.md` 补一份对应安装提示词；
-3. 在本页「提示词索引」加一行，并在「极短触发提示词」补一段对应的 Raw URL 一句话触发词。
+新增工具配置提示词或 Skill 时，请参考 [prompts/_template.md](prompts/_template.md) 并按 [AGENTS.md](AGENTS.md) 中的同步清单更新索引、极短触发词、简短注释与目录树。
