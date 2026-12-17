@@ -8,10 +8,13 @@
 
 请帮我配置一套清爽稳定的 Antigravity 增强环境（安装 `agy-fast` 与 `Agy Powertools`）。全程不要强制关闭或重启当前客户端，并保留我原有的其他插件、账号配置和聊天记录：
 
-## 一、前置环境与冲突检测
+## 一、前置环境与第三方代理工具检测
 
 1. 检查本机 Node.js（需 `>= 22.13`）和 Git 环境。
-2. 检查本机是否已存在与 `agy-fast` 或 `Agy Powertools` 冲突的插件或独立代理组件；若发现冲突，先说明具体归属、影响与处理选项，不要擅自删除或覆盖。
+2. 检查本机是否已安装其他 Antigravity 代理、注入或网关工具，重点排查以下两类：
+   - **客户端级代理注入 / 包装工具**（最容易与 `Agy Powertools` 内置代理冲突）：例如 `yuaotian/antigravity-proxy`（检查 Antigravity 安装目录中是否存在非官方注入 DLL 如 `version.dll` 及对应代理配置/VSIX、桌面或开始菜单中的代理快捷方式、`~/.gemini/antigravity-proxy`）、`ccpopy/antissh`（Linux / WSL / SSH 下的 `graftcp` 包装器），以及其他带 `--proxy-server` 或自定义代理环境变量的启动入口。
+   - **常见开源 Antigravity 网关 / 管理工具**：例如 `Antigravity-Manager` / `Antigravity-Tools`、`Antigravity2API`、`antigravity-claude-proxy` 等；检查其是否有正在运行的服务进程、本地端口占用或接管 Antigravity 网络/账号的设置。
+   - **安全处理原则**：若检测到上述工具，**先只读记录其路径、归属与现有代理地址，不要擅自删除或修改**；向我汇报排查结果并确认是否沿用其代理地址，涉及停用或卸载时待收尾阶段经我确认再处理。
 
 ## 二、按顺序安装两个插件（客户端内完成）
 
@@ -35,7 +38,7 @@
 - **界面与外观**：`language: "zh-CN"`、`localizeHostUi: true`、`compact: true`、`customCssEnabled: true`、`customCssTheme: "default"`；关闭其余装饰外观与动效（`userBubbleTint`、`composerWorkingBeam`、`sidebarRunningBeam`、`composerQuotaHalo`、`titlebarQuickPanel` 均为 `false`）。
 - **统计与底栏**：`contextRing: true`、`speedStats: true`、`composerQuota: true`、`composerQuotaWindow: "both"`（5 小时 + 周限额）、`timing: true`、`includeCliUsage: true`；关闭 `progress`、`progressOrb`、`overviewQuota`、`subagentTelemetry`、`turnMeta`、`toolDetails`。
 - **会话与侧栏**：`autoCollapseMcpTools: true`（`autoCollapseMcpMode: "done"`）、`responseBranch: true`、`messageEdit: true`、`fileContextMenu: true`、`sshCommandPaste: true`、`sidebarFolderDrop: true`、`keepTurnOutline: true`、`keepOverviewOpen: true`、`taskbarBadge: true`；关闭 `efficientIO`（交由 `agy-fast` 负责，避免重复提示词）、`stageUpdates`、`pasteCollapse`、`composerGitBar`、`autoAllow`、`betaThinkingTranslate`、`externalSubagents`。
-- **系统与网络**：`updateChannel: "stable"`、`autoCheckUpdates: true`、`autoInstallUpdates: false`、`contextLimit: 0`、`multiAccount: false`；**仅在我明确需要为 Antigravity 单独配置代理并确认代理地址时**，才设置 `proxyEnabled: true`、`proxyUrl: "<用户确认的代理地址>"`、`proxyBypass: "localhost,127.0.0.1,::1"`，否则保留原有网络设置。
+- **系统与网络**：`updateChannel: "stable"`、`autoCheckUpdates: true`、`autoInstallUpdates: false`、`contextLimit: 0`、`multiAccount: false`；**仅在我明确需要为 Antigravity 单独配置代理并确认代理地址时**（例如确认沿用第 1 步在已有代理工具中读到的地址，或我另行指定的本地代理地址），才设置 `proxyEnabled: true`、`proxyUrl: "<用户确认的代理地址>"`、`proxyBypass: "localhost,127.0.0.1,::1"`，否则保留原有网络设置。
 
 ### 2. 写入 `custom.css`（左侧栏紧凑 + 置顶单行 + 新建会话扁平化）
 
@@ -187,5 +190,5 @@
 
 完成后向我汇总两个插件的安装路径、版本、`settings.json` 与 `custom.css` 状态及校验结果：
 
-- 若前面检测到冲突组件，列出排查结论与可选处理命令，交由我决定是否清理。
+- 若第 1 步检测到与 `Agy Powertools` 内置代理冲突的第三方代理工具（如 `antigravity-proxy`、`antissh` 等）且我确认要切换过去，先核实相关文件与卸载脚本的真实归属，再给我一份退出 Antigravity（含托盘）后在外部终端执行的安全停用/卸载命令清单，由我自行确认执行。
 - 提醒重启方式：若已生成桌面直启快捷方式 **`Antigravity (Powertools).lnk`**，退出后改用该快捷方式启动并开启新会话；否则使用原有入口重启即可（侧栏样式后续可在「Powertools → 设置 → 常规与外观 → 自定义样式 (CSS)」随时调整或关闭）。
