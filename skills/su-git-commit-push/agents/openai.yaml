@@ -1,0 +1,4 @@
+interface:
+  display_name: "SU Git Commit and Push"
+  short_description: "Draft Chinese Git messages, commit scoped changes, or push."
+  default_prompt: "Use $su-git-commit-push for my Git request. If no write operation is specified, draft a Chinese commit message only."
