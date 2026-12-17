@@ -1,16 +1,17 @@
 # SuPrompt
 
 个人常用工具、开发环境与 AI 技能的安装 / 配置提示词库。  
-完整执行文档统一存放在 [`prompts/`](prompts/)，自托管的 Skill 文件本体存放在 [`skills/`](skills/)；本页仅保留**总索引与每项独立的一句话极短触发提示词**，想装哪一项直接复制对应那一行丢给 AI（Codex / Antigravity）即可。
+完整执行文档存放在 [`prompts/`](prompts/)，自托管 Skill 本体存放在 [`skills/`](skills/)。从索引找到需要的项目，复制对应的一行提示词发给适用客户端即可。
 
 ## 提示词索引
 
-| 工具 / 技能 | 完整安装提示词 | 适用客户端 / 平台 | 更新日期 |
+| 工具 / 技能 | 完整执行提示词 | 适用客户端 / 平台 | 更新日期 |
 | --- | --- | --- | --- |
 | Antigravity 增强环境（`agy-fast` + `Agy Powertools` + 可选代理 + 侧栏精简 CSS） | [prompts/antigravity-setup.md](prompts/antigravity-setup.md) | Antigravity（Windows / macOS / Linux） | 2026-12-17 |
 | `SuHelm`（Antigravity 调度本机 Codex CLI / Desktop 协作 Skill） | [prompts/suhelm.md](prompts/suhelm.md)（来源：[suyi-92/SuHelm](https://github.com/suyi-92/SuHelm)） | Antigravity（Windows / macOS / Linux） | 2026-12-17 |
-| `su-git-commit-push`（Git 规范中文提交与安全推送 Skill） | [prompts/su-git-commit-push.md](prompts/su-git-commit-push.md)（本体：[skills/su-git-commit-push/](skills/su-git-commit-push/)） | Codex / Antigravity | 2026-12-17 |
-| `single-window-dev`（单窗口开发协作 Skill） | [prompts/single-window-dev.md](prompts/single-window-dev.md)（本体：[skills/single-window-dev/](skills/single-window-dev/)） | Codex | 2026-12-17 |
+| `su-git-commit-push`（Git 规范中文提交与安全推送 Skill） | [prompts/su-git-commit-push.md](prompts/su-git-commit-push.md)（本体：[skills/su-git-commit-push/](skills/su-git-commit-push/)） | Codex / Antigravity（Windows / macOS / Linux） | 2026-12-17 |
+| `single-window-dev`（单窗口开发协作 Skill） | [prompts/single-window-dev.md](prompts/single-window-dev.md)（本体：[skills/single-window-dev/](skills/single-window-dev/)） | Codex（Windows / macOS / Linux） | 2026-12-17 |
+| 全局 Skills 自动更新（扫描 `.agents` / `.codex` / `.gemini` / `.claude` 等全局技能目录） | [prompts/update-skills.md](prompts/update-skills.md) | Codex / Antigravity / Claude Code 等（Windows / macOS / Linux） | 2026-12-17 |
 
 ---
 
@@ -40,8 +41,8 @@
 
 ### 安装 `su-git-commit-push` 技能（Git 提交与推送）
 
-> **作用说明**：基于实时 Git 状态起草固定格式 `【署名】` 中文提交信息，或按授权执行安全暂存、提交后校验与推送；说「本次提交总结 / 拟提交信息」严格只读，明确说「提交」默认含普通推送（仅本地需明说），单独说「推送」仅推送已有提交。  
-> **安装与用法**：安装前会先向你确认 `【】` 内的署名前缀（默认 `苏忆`，可自定义），默认安装到 `~/.agents/skills/su-git-commit-push`（适用 Codex 与 Antigravity App/CLI；独立 IDE 按对应全局技能目录处理）；Codex 用 `$su-git-commit-push` 触发，Antigravity 自动识别。
+> **作用说明**：「本次提交总结」「拟提交信息」**严格只读**；明确说「提交」默认含核验后的普通推送（仅本地需明说），单说「推送」仅处理已有提交。  
+> **安装与用法**：安装前先确认 `【】` 内的署名（默认 `苏忆`），默认装到 `~/.agents/skills/su-git-commit-push`（独立 IDE 按对应全局目录处理）；Codex 用 `$su-git-commit-push` 触发，Antigravity 自动识别。
 
 复制下方一句话发给 **Codex** 或 **Antigravity**：
 
@@ -51,13 +52,24 @@
 
 ### 安装 `single-window-dev` 技能（单窗口开发协作）
 
-> **作用说明**：在单个 Codex 主对话中统一调度 1 个执行子代理 + 1 个独立只读审阅子代理，先讨论方案、经你确认「开始」后自主完成实现、验证、返修与隔离本地提交（推送仍需另行指令）。  
-> **安装与用法**：安装到 `~/.agents/skills/single-window-dev`（附带任务记录与交接模板 `references/task-records.md`）；在 Codex 对话中输入 `$single-window-dev` 启用。
+> **作用说明**：主窗分阶段互斥调度执行与独立只读审阅，确认开始后按授权范围实施与验证，本地提交遵循仓库约定，**推送另行授权**。  
+> **安装与用法**：默认装到 `~/.agents/skills/single-window-dev`；在 Codex 中输入 `$single-window-dev` 或明确要求单窗口协作即可启用，可随时暂停或退出。
 
 复制下方一句话发给 **Codex**：
 
 ```text
 请读取 https://raw.githubusercontent.com/suyi-92/SuPrompt/main/prompts/single-window-dev.md（直连超时可用本机代理或克隆同仓库读取），并严格按其中步骤为我完成安装。
+```
+
+### 全局 Skills 自动扫描与更新
+
+> **作用说明**：自动扫描 `.agents` / `.agent` / `.codex` / `.gemini` / `.claude` 等全局技能目录，比对 `SuPrompt` 自托管技能与独立 Git 仓库，识别多目录重复副本并保留 `su-git-commit-push` 自定义署名。  
+> **使用注意**：先展示盘点表与实质差异，**经你明确确认后才更新**选定目录；无差异项自动跳过，清理重复副本需单独确认。
+
+复制下方一句话发给 **Codex**、**Antigravity** 或 **Claude Code**：
+
+```text
+请读取 https://raw.githubusercontent.com/suyi-92/SuPrompt/main/prompts/update-skills.md（直连超时可用本机代理或克隆同仓库读取），并严格按其中步骤扫描全局已安装的 Skills，经我确认后更新。
 ```
 
 ---
@@ -75,7 +87,8 @@ SuPrompt/
 │   ├── antigravity-setup.md             # Antigravity 增强环境完整配置提示词
 │   ├── single-window-dev.md             # single-window-dev 技能独立安装提示词
 │   ├── su-git-commit-push.md            # su-git-commit-push 技能独立安装提示词
-│   └── suhelm.md                        # SuHelm 多 Agent 调度技能安装提示词
+│   ├── suhelm.md                        # SuHelm 多 Agent 调度技能安装提示词
+│   └── update-skills.md                 # 全局 Skills 自动扫描与更新提示词
 └── skills/                              # 自托管的 Skill 文件本体（供上方安装提示词直接拉取）
     ├── single-window-dev/
     │   ├── SKILL.md

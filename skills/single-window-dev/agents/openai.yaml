@@ -1,6 +1,6 @@
 interface:
   display_name: "单窗口开发协作"
-  short_description: "在主对话统一调度执行与独立审阅，经确认后自主完成验证和本地提交"
-  default_prompt: "使用 $single-window-dev 采用单窗口协作，先讨论当前开发任务，等我确认开始后再实施。"
+  short_description: "明确启用单窗口协作后，按授权实施、验证和独立审阅，提交遵循仓库约定，推送另行授权"
+  default_prompt: "请用 $single-window-dev 启用单窗口协作，列明实施、验证、本地提交和推送的授权范围，等我确认开始后再按范围执行。"
 policy:
   allow_implicit_invocation: true

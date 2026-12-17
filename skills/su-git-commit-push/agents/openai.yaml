@@ -1,4 +1,6 @@
 interface:
   display_name: "SU Git Commit and Push"
-  short_description: "Draft Chinese Git messages, commit scoped changes, or push."
+  short_description: "起草中文提交信息，明确要求提交时默认含普通推送，仅本地需明说"
   default_prompt: "Use $su-git-commit-push for my Git request. If no write operation is specified, draft a Chinese commit message only."
+policy:
+  allow_implicit_invocation: true
