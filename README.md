@@ -11,7 +11,8 @@
 | `SuHelm`（Antigravity 调度本机 Codex CLI / Desktop 协作 Skill） | [prompts/suhelm.md](prompts/suhelm.md)（来源：[suyi-92/SuHelm](https://github.com/suyi-92/SuHelm)） | Antigravity（Windows / macOS / Linux） | 2026-12-17 |
 | `su-git-commit-push`（Git 规范中文提交与安全推送 Skill） | [prompts/su-git-commit-push.md](prompts/su-git-commit-push.md)（本体：[skills/su-git-commit-push/](skills/su-git-commit-push/)） | Codex / Antigravity（Windows / macOS / Linux） | 2026-12-17 |
 | `single-window-dev`（单窗口开发协作 Skill） | [prompts/single-window-dev.md](prompts/single-window-dev.md)（本体：[skills/single-window-dev/](skills/single-window-dev/)） | Codex（Windows / macOS / Linux） | 2026-12-17 |
-| 全局 Skills 自动更新（扫描 `.agents` / `.codex` / `.gemini` / `.claude` 等全局技能目录） | [prompts/update-skills.md](prompts/update-skills.md) | Codex / Antigravity / Claude Code 等（Windows / macOS / Linux） | 2026-12-17 |
+| `paper-figures`（顶刊科研作图规范、配色脚本与 `-O` 安全 PDF/PNG 门禁 Skill） | [prompts/paper-figures.md](prompts/paper-figures.md)（本体：[skills/paper-figures/](skills/paper-figures/)） | Codex / Antigravity / Claude Code 等（Windows / macOS / Linux） | 2026-12-23 |
+| 全局 Skills 自动更新（扫描 `.agents` / `.codex` / `.gemini` / `.claude` 等全局技能目录） | [prompts/update-skills.md](prompts/update-skills.md) | Codex / Antigravity / Claude Code 等（Windows / macOS / Linux） | 2026-12-23 |
 
 ---
 
@@ -61,6 +62,17 @@
 请读取 https://raw.githubusercontent.com/suyi-92/SuPrompt/main/prompts/single-window-dev.md（直连超时可用本机代理或克隆同仓库读取），并严格按其中步骤为我完成安装。
 ```
 
+### 安装 `paper-figures` 技能（顶刊科研作图规范与自动化门禁）
+
+> **作用说明**：提供 IEEE/JCP（方案 A）、Nature 子刊（方案 B）与 ACM TOG/SIGGRAPH（方案 C）三套实证配色和制图规范，内置可直接导入的 `plot_style.py`、`chart_recipes.py` 与 `-O` 安全 `verify_plot.py` 硬门禁脚本，以及 3D 示意图双管线参考。  
+> **安装与用法**：默认装到 `~/.agents/skills/paper-figures`（不自动安装 Python 依赖，运行脚本需 `matplotlib>=3.8`、`numpy`、`Pillow`、`PyMuPDF`）；Codex 用 `$paper-figures` 触发，Antigravity 等客户端自动识别。
+
+复制下方一句话发给 **Codex**、**Antigravity** 或 **Claude Code**：
+
+```text
+请读取 https://raw.githubusercontent.com/suyi-92/SuPrompt/main/prompts/paper-figures.md（直连超时可用本机代理或克隆同仓库读取），并严格按其中步骤为我完成安装。
+```
+
 ### 全局 Skills 自动扫描与更新
 
 > **作用说明**：自动扫描 `.agents` / `.agent` / `.codex` / `.gemini` / `.claude` 等全局技能目录，比对 `SuPrompt` 自托管技能与独立 Git 仓库，识别多目录重复副本并保留 `su-git-commit-push` 自定义署名。  
@@ -85,11 +97,20 @@ SuPrompt/
 ├── prompts/
 │   ├── _template.md                     # 新增提示词的标准模板
 │   ├── antigravity-setup.md             # Antigravity 增强环境完整配置提示词
+│   ├── paper-figures.md                 # paper-figures 科研作图技能独立安装提示词
 │   ├── single-window-dev.md             # single-window-dev 技能独立安装提示词
 │   ├── su-git-commit-push.md            # su-git-commit-push 技能独立安装提示词
 │   ├── suhelm.md                        # SuHelm 多 Agent 调度技能安装提示词
 │   └── update-skills.md                 # 全局 Skills 自动扫描与更新提示词
 └── skills/                              # 自托管的 Skill 文件本体（供上方安装提示词直接拉取）
+    ├── paper-figures/
+    │   ├── SKILL.md
+    │   ├── agents/openai.yaml
+    │   ├── references/palettes-and-3d.md
+    │   └── scripts/
+    │       ├── plot_style.py
+    │       ├── chart_recipes.py
+    │       └── verify_plot.py
     ├── single-window-dev/
     │   ├── SKILL.md
     │   ├── agents/openai.yaml

@@ -1,0 +1,6 @@
+interface:
+  display_name: "顶刊科研作图规范"
+  short_description: "按 IEEE / Nature / ACM TOG 三套实证规范绘制或重构论文插图，并用 -O 安全脚本执行 PDF/PNG 硬门禁验收"
+  default_prompt: "请用 $paper-figures 为我的论文绘制或重构插图：先与我确认目标期刊方案（A/B/C）与栏宽，复用 scripts/plot_style.py 与 scripts/chart_recipes.py 出图，并全部通过 scripts/verify_plot.py 硬门禁验收。"
+policy:
+  allow_implicit_invocation: true

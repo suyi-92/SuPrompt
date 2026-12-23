@@ -3,7 +3,7 @@
 - **适用平台**：Windows / macOS / Linux
 - **适用客户端**：Codex / Antigravity / Claude Code 等
 - **核心来源**：`https://github.com/suyi-92/SuPrompt` 及已核实的独立 Git 仓库
-- **最后更新**：2026-12-17
+- **最后更新**：2026-12-23
 
 ---
 
@@ -24,7 +24,7 @@
 ### A 类 · SuPrompt 自托管技能
 
 1. 将 `https://github.com/suyi-92/SuPrompt` 的 `main` 浅克隆到目标外临时区，记录提交 SHA。直连超时可用本机代理。动态对照该版本 `skills/` 下的目录、`SKILL.md` 的 `name` 及相应安装提示词的文件白名单。只处理已安装项，来源存疑的同名技能先保留并请我确认。
-2. 当前 `su-git-commit-push` 和 `single-window-dev` 均含 `SKILL.md`、`agents/openai.yaml`，后者另含 `references/task-records.md`。按同一 SHA 在临时区收齐每项白名单文件，不复制克隆的 `.git`。
+2. 当前自托管技能均含 `SKILL.md` 与 `agents/openai.yaml`，其中 `single-window-dev` 另含 `references/task-records.md`，`paper-figures` 另含 `references/palettes-and-3d.md` 及 `scripts/plot_style.py`、`scripts/chart_recipes.py`、`scripts/verify_plot.py`。按同一 SHA 在临时区收齐每项白名单文件，不复制克隆的 `.git` 与 `__pycache__`。
 3. **逐副本保留署名**。从本地 `su-git-commit-push/SKILL.md` 提交格式代码块的 `【<本地署名>】<本次提交主题概括>` 行提取署名。若与默认 `【苏忆】` 不同，先在该副本的临时候选模板中仅对前缀做一次字面量替换，保留原署名。模板缺失、匹配不唯一或署名为空、含嵌套方括号或控制字符时，暂停该项请我确认，禁止回退覆盖。
 4. 确认文件齐全、非空、UTF-8 无 BOM、LF 换行。解析 YAML 和 frontmatter，核对技能名、最终署名及内部相对引用。校验通过后再逐文件比较**最终候选**与本地内容。若已有 `.git` 或额外自定义文件，保留原件并列出差异，由我决定原地仅更新白名单文件或另行清理迁移。
 
